@@ -2,171 +2,189 @@
 
 ## 1. Overview
 
-This page describes the proposed development stages for CyberScout.
+CyberScout will be developed incrementally, starting with a Proof of Concept (PoC) and evolving into a functional Minimum Viable Product (MVP).
 
-The initial development focuses on building a functional Proof of Concept (PoC), followed by improvements and additional capabilities.
+The implementation will follow a modular approach, allowing individual components to be developed, tested, and extended independently.
 
-The implementation will be divided into smaller stages to make development, testing, and evaluation easier.
+The main development stages are:
 
-## 2. Development Phases
+1. Planning and technical design
+2. Proof of Concept (PoC)
+3. Minimum Viable Product (MVP)
+4. Future development
 
-### Phase 1: Project Setup and Preparation
+## 2. Phase 0 – Planning and Technical Design
 
-**Objectives:**
-- Prepare the GitHub repository.
-- Organize project documentation.
-- Define the initial system architecture.
-- Prepare the development environment.
-- Confirm the initial technology stack.
+**Objective:** Establish the project structure and define the technical approach before implementation.
 
-**Expected outcome:**
+Tasks:
+- Finalize the project concept and functional requirements.
+- Define the PoC scope and expected results.
+- Prepare the user flow diagram.
+- Prepare the technical architecture diagram.
+- Review and confirm the proposed technology stack.
+- Organize the GitHub repository and documentation.
+- Identify suitable datasets for normal and simulated attack traffic.
 
-A structured project repository, documented requirements, and a prepared development environment.
+**Deliverables:**
+- Project documentation
+- User flow diagram
+- Technical architecture diagram
+- Initial dataset selection
+- Agreed implementation approach
 
-### Phase 2: Data Collection and Processing
+## 3. Phase 1 – Proof of Concept (PoC)
 
-**Objectives:**
-- Identify or prepare suitable traffic datasets.
-- Define the CSV data structure.
-- Implement CSV loading.
-- Implement data validation.
-- Handle missing and invalid records.
+**Objective:** Build a working prototype that demonstrates the core anomaly detection pipeline.
+
+### 3.1 Data Input
+- Use CSV files containing network or HTTP traffic records.
+- Support sample datasets representing normal and simulated abnormal traffic.
+
+### 3.2 Data Processing
+- Validate the input data.
+- Handle missing or invalid values.
+- Convert timestamps and prepare the data for analysis.
 - Aggregate traffic into time windows.
-- Calculate relevant traffic metrics.
 
-**Expected outcome:**
+### 3.3 Feature Extraction
+Calculate relevant traffic metrics, such as:
+- Total requests
+- Requests per second (RPS)
+- Number of unique source IP addresses
+- HTTP status code distribution
+- Successful and failed requests
+- Endpoint distribution
 
-A working data processing component that produces structured traffic metrics.
+### 3.4 Anomaly Detection
+- Implement an initial Isolation Forest model.
+- Analyze aggregated traffic features.
+- Identify potentially abnormal traffic patterns.
+- Generate an anomaly indicator and anomaly score.
+- Compare results with known normal and simulated attack scenarios.
 
-### Phase 3: Machine Learning Detection
+### 3.5 Results and Visualization
+- Display traffic metrics and detected anomalies.
+- Show basic information about suspicious time windows.
+- Provide a simple explanation of why a traffic pattern was flagged.
 
-**Objectives:**
-- Prepare normal and simulated abnormal traffic datasets.
-- Define the initial feature set.
-- Implement the initial anomaly detection algorithm.
-- Evaluate Isolation Forest using labeled test data.
-- Calculate and expose Anomaly Scores.
-- Identify metrics contributing to detected anomalies.
+### 3.6 Basic Alert Demonstration
+- Generate an alert when an anomaly is detected.
+- Display its severity and relevant traffic information.
+- Demonstrate the basic alert workflow.
 
-**Expected outcome:**
+**PoC Deliverables:**
+- Working data-processing pipeline
+- Initial anomaly detection model
+- Basic visualization of results
+- Demonstration of anomaly detection using sample datasets
+- Initial technical documentation
 
-A basic anomaly detection component capable of identifying unusual traffic patterns.
+**PoC Limitations:**
+- No live production traffic monitoring.
+- No automatic IP blocking or network changes.
+- No complete incident management system.
+- No advanced AI Agent functionality.
 
-### Phase 4: Backend Development
+## 4. Phase 2 – Minimum Viable Product (MVP)
 
-**Objectives:**
-- Implement the FastAPI application.
-- Define API endpoints.
-- Connect data processing and ML components.
-- Implement database operations.
-- Store analysis results and incidents.
-- Provide controlled data retrieval for the AI Agent.
+**Objective:** Extend the PoC into a usable CyberScout application.
 
-**Expected outcome:**
+Planned tasks:
 
-A backend that coordinates the main CyberScout components.
+### 4.1 Application Backend
+- Develop the backend API using FastAPI.
+- Integrate data processing and anomaly detection.
+- Implement database storage.
+- Provide controlled access to traffic analysis results and alerts.
 
-### Phase 5: Dashboard Development
+### 4.2 User Interface
+- Develop a dashboard for traffic monitoring.
+- Display traffic metrics and anomaly trends.
+- Provide filtering by time period and severity.
+- Display active alerts and their details.
 
-**Objectives:**
-- Implement the React application.
-- Create the dashboard overview.
-- Display traffic metrics and visualizations.
-- Display active alerts and incidents.
-- Implement incident details.
-- Support incident status updates.
+### 4.3 Incident Management
+- Create incidents from detected anomalies.
+- Support incident statuses:
+  - New
+  - Investigating
+  - Resolved
+  - False Positive
+- Display relevant traffic information and suspicious indicators.
 
-**Expected outcome:**
+### 4.4 AI Assistant
+- Integrate an LLM-powered AI Assistant.
+- Allow users to ask questions about detected anomalies and incidents.
+- Retrieve relevant information through controlled backend operations.
+- Generate investigation summaries and recommendations.
 
-A functional dashboard for monitoring traffic and investigating incidents.
+The AI Assistant will not have direct database access and will not perform automatic network changes.
 
-### Phase 6: AI Agent Integration
+### 4.5 Notifications
+- Integrate at least one external notification channel, such as Slack or Microsoft Teams.
+- Send notifications when relevant alerts are generated.
+- Include a link or reference to the corresponding incident.
 
-**Objectives:**
-- Integrate an LLM API.
-- Implement natural-language interaction.
-- Provide controlled access to relevant system information.
-- Generate incident summaries.
-- Provide data-grounded recommendations.
+### 4.6 Testing and Validation
+- Test the complete data-processing and detection workflow.
+- Evaluate detection results using normal and simulated attack datasets.
+- Track false positives and false negatives where labeled data is available.
+- Test API endpoints and application functionality.
+- Document known limitations.
 
-**Expected outcome:**
+**MVP Deliverables:**
+- Functional CyberScout application
+- Integrated backend and user interface
+- Traffic monitoring dashboard
+- Anomaly detection and alert management
+- Basic incident management
+- AI Assistant for investigation support
+- At least one external notification integration
+- Technical documentation and test results
 
-An AI Agent that assists operators with incident investigation.
+## 5. Phase 3 – Future Development
 
-### Phase 7: Alerts and Notifications
+**Objective:** Extend CyberScout beyond the initial MVP.
 
-**Objectives:**
-- Implement the notification workflow.
-- Integrate at least one external channel: Slack or Microsoft Teams.
-- Define notification severity levels.
-- Include relevant incident information.
-- Add basic duplicate suppression.
-
-**Expected outcome:**
-
-A working notification mechanism that informs operators about potential threats.
-
-### Phase 8: Integration and Testing
-
-**Objectives:**
-- Integrate all main components.
-- Test the complete data processing workflow.
-- Test normal and simulated abnormal traffic scenarios.
-- Evaluate anomaly detection performance.
-- Test AI Agent responses.
-- Test external notifications.
-- Fix identified issues.
-
-**Expected outcome:**
-
-An integrated and demonstrable CyberScout PoC.
-
-## 3. Proposed Development Order
-
-The recommended implementation order is:
-
-1. Project and environment setup.
-2. Dataset preparation.
-3. Data processing.
-4. Machine Learning detection.
-5. Backend API and database.
-6. Dashboard.
-7. AI Agent integration.
-8. External notifications.
-9. Integration testing and demonstration.
-
-Some development activities may overlap depending on implementation progress.
-
-## 4. Testing Strategy
-
-The PoC will be evaluated using:
-
-- Normal traffic scenarios.
-- Simulated abnormal traffic scenarios.
-- Data validation tests.
-- Anomaly detection evaluation using labeled data.
-- API tests.
-- AI Agent response tests.
-- Notification delivery tests.
-- End-to-end workflow tests.
-
-## 5. Future Development
-
-After completing the initial PoC, possible extensions include:
-
-- Live network traffic monitoring.
-- Advanced anomaly detection.
-- Improved dynamic baselines.
-- Event correlation.
-- Root Cause Analysis (RCA).
-- Multi-server monitoring.
+Potential improvements:
+- Live network traffic collection.
+- More advanced machine learning models.
+- Improved detection of different attack patterns.
+- Dynamic baselines that account for traffic seasonality.
+- Root cause analysis and event correlation.
+- Advanced AI Agent capabilities.
+- Automated response workflows with appropriate safeguards.
+- Multi-server and distributed monitoring.
 - User authentication and role-based access control.
-- Internal notification center.
-- Automated reports and data export.
-- Advanced incident response capabilities.
+- Audit logs and advanced reporting.
+- Integration with external security and incident management tools.
 
-## 6. Project Status
+These features will be considered after the MVP and are not part of the initial mentorship deliverable.
 
-**Current status:** Planning and PoC preparation.
+## 6. Development Approach
 
-**Target development period:** Approximately 2–3 months.
+Development will follow an incremental and modular approach.
+
+Each major component will be implemented and tested separately before integration.
+
+The initial PoC will prioritize demonstrating the core detection pipeline. The MVP will build on that foundation by adding the application interface, incident management, AI-assisted investigation, and external notifications.
+
+
+## 7. Success Criteria
+
+The project will be considered successful when:
+
+**PoC:**
+- Traffic data can be imported and processed.
+- Relevant traffic metrics can be calculated.
+- The detection model can identify abnormal traffic patterns in test datasets.
+- Results can be visualized and demonstrated.
+
+**MVP:**
+- Users can interact with CyberScout through a functional application.
+- Traffic analysis and anomaly detection are integrated.
+- Alerts and incidents can be reviewed and managed.
+- The AI Assistant can support incident investigation.
+- At least one external notification channel works.
+- The main application workflow is tested and documented.
