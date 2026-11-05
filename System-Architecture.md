@@ -1,21 +1,200 @@
-<html>
-<body>
-<!--StartFragment--><h1 data-pm-slice="1 1 []"><span>System Architecture</span></h1><h2><span>1. Overview</span></h2><p><span>CyberScout is designed as a modular application consisting of a frontend dashboard, backend API, data processing component, Machine Learning detection component, AI Agent integration, notification service, and database.</span></p><p><span>The initial Proof of Concept (PoC) will use simulated network traffic data provided through CSV files.</span></p><p><span>The architecture separates data processing, anomaly detection, AI-assisted investigation, and user interaction into distinct components.</span></p><h2><span>2. High-Level Architecture</span></h2><p><span>The proposed architecture consists of the following components:</span></p><ol data-spread="false" start="1"><li><p><span>Frontend Dashboard</span></p></li><li><p><span>Backend API</span></p></li><li><p><span>Data Processing Component</span></p></li><li><p><span>Machine Learning Detection Component</span></p></li><li><p><span>AI Agent Integration</span></p></li><li><p><span>Notification Service</span></p></li><li><p><span>Database</span></p></li><li><p><span>CSV Dataset</span></p></li></ol><h2><span>3. Architecture Components</span></h2><h3><span>3.1 Frontend Dashboard</span></h3><p><strong><span>Proposed technologies:</span></strong></p><ul data-spread="false"><li><p><span>React</span></p></li><li><p><span>TypeScript</span></p></li><li><p><span>Recharts</span></p></li></ul><p><strong><span>Responsibilities:</span></strong></p><ul data-spread="false"><li><p><span>Display traffic metrics and visualizations.</span></p></li><li><p><span>Display active alerts and incidents.</span></p></li><li><p><span>Provide incident details.</span></p></li><li><p><span>Allow operators to update incident statuses.</span></p></li><li><p><span>Provide an interface for interacting with the AI Agent.</span></p></li><li><p><span>Display data processing information.</span></p></li></ul><h3><span>3.2 Backend API</span></h3><p><strong><span>Proposed technology:</span></strong></p><ul data-spread="false"><li><p><span>Python</span></p></li><li><p><span>FastAPI</span></p></li></ul><p><strong><span>Responsibilities:</span></strong></p><ul data-spread="false"><li><p><span>Provide API endpoints for frontend communication.</span></p></li><li><p><span>Coordinate data processing and anomaly detection.</span></p></li><li><p><span>Retrieve and store system information.</span></p></li><li><p><span>Provide controlled access to data for the AI Agent.</span></p></li><li><p><span>Trigger alert and notification workflows.</span></p></li></ul><p><span>The backend acts as the central communication layer between the frontend and the internal system components.</span></p><h3><span>3.3 Data Processing Component</span></h3><p><strong><span>Proposed technology:</span></strong></p><ul data-spread="false"><li><p><span>Python</span></p></li><li><p><span>Pandas</span></p></li></ul><p><strong><span>Responsibilities:</span></strong></p><ul data-spread="false"><li><p><span>Load CSV traffic datasets.</span></p></li><li><p><span>Validate incoming records.</span></p></li><li><p><span>Handle missing or invalid values.</span></p></li><li><p><span>Aggregate traffic records into time windows.</span></p></li><li><p><span>Calculate traffic metrics.</span></p></li><li><p><span>Prepare structured data for anomaly detection.</span></p></li></ul><h3><span>3.4 Machine Learning Detection Component</span></h3><p><strong><span>Proposed technologies:</span></strong></p><ul data-spread="false"><li><p><span>Python</span></p></li><li><p><span>scikit-learn</span></p></li><li><p><span>Isolation Forest</span></p></li></ul><p><strong><span>Responsibilities:</span></strong></p><ul data-spread="false"><li><p><span>Analyze aggregated traffic metrics.</span></p></li><li><p><span>Identify unusual traffic patterns.</span></p></li><li><p><span>Calculate an Anomaly Score.</span></p></li><li><p><span>Provide information about metrics contributing to detected anomalies.</span></p></li><li><p><span>Support evaluation using labeled normal and simulated attack datasets.</span></p></li></ul><p><span>Isolation Forest is a proposed initial algorithm for anomaly detection. Its suitability will be evaluated using the available test data.</span></p><h3><span>3.5 AI Agent Integration</span></h3><p><strong><span>Proposed technologies:</span></strong></p><ul data-spread="false"><li><p><span>Python</span></p></li><li><p><span>LLM API, such as Groq API or OpenAI API</span></p></li></ul><p><strong><span>Responsibilities:</span></strong></p><ul data-spread="false"><li><p><span>Accept natural-language questions from operators.</span></p></li><li><p><span>Interpret incident investigation requests.</span></p></li><li><p><span>Retrieve relevant information through controlled backend functions.</span></p></li><li><p><span>Summarize incidents and historical information.</span></p></li><li><p><span>Generate recommendations based on available system data.</span></p></li></ul><p><span>The AI Agent will not have unrestricted direct database access. The backend will control which information can be retrieved and provided to the AI model.</span></p><p><span>The AI Agent will provide recommendations only and will not execute network configuration changes in the MVP.</span></p><h3><span>3.6 Notification Service</span></h3><p><strong><span>Proposed technologies:</span></strong></p><ul data-spread="false"><li><p><span>Python</span></p></li><li><p><span>Slack API or Microsoft Teams integration</span></p></li></ul><p><strong><span>Responsibilities:</span></strong></p><ul data-spread="false"><li><p><span>Receive notification events from the backend.</span></p></li><li><p><span>Format incident notifications.</span></p></li><li><p><span>Send notifications to the configured external channel.</span></p></li><li><p><span>Include severity, event description, Anomaly Score, and a link to investigate the incident.</span></p></li><li><p><span>Support basic duplicate suppression.</span></p></li></ul><p><span>At least one external notification channel will be implemented in the MVP.</span></p><h3><span>3.7 Database</span></h3><p><strong><span>Proposed technology:</span></strong></p><ul data-spread="false"><li><p><span>SQLite for the initial PoC</span></p></li><li><p><span>PostgreSQL as a possible future option</span></p></li></ul><p><strong><span>Responsibilities:</span></strong></p><ul data-spread="false"><li><p><span>Store traffic analysis results.</span></p></li><li><p><span>Store detected anomalies and incidents.</span></p></li><li><p><span>Store incident statuses and history.</span></p></li><li><p><span>Store False Positive feedback.</span></p></li><li><p><span>Store notification and processing records.</span></p></li><li><p><span>Maintain relevant action history.</span></p></li></ul><h3><span>3.8 CSV Dataset</span></h3><p><strong><span>Input format:</span></strong></p><ul data-spread="false"><li><p><span>CSV files containing simulated traffic records.</span></p></li></ul><p><strong><span>Responsibilities:</span></strong></p><ul data-spread="false"><li><p><span>Provide input data for the PoC.</span></p></li><li><p><span>Represent normal and simulated abnormal traffic.</span></p></li><li><p><span>Support testing and evaluation of the anomaly detection component.</span></p></li></ul><h2><span>4. Component Communication</span></h2><p><span>The components communicate through the following workflow:</span></p><ol data-spread="false" start="1"><li><p><span>The operator uploads a CSV file through the frontend.</span></p></li><li><p><span>The frontend sends the file to the Backend API.</span></p></li><li><p><span>The backend forwards the data to the Data Processing Component.</span></p></li><li><p><span>The processed and aggregated metrics are passed to the ML Detection Component.</span></p></li><li><p><span>The detection results are returned to the backend.</span></p></li><li><p><span>The backend stores analysis results and detected incidents in the database.</span></p></li><li><p><span>The Notification Service sends an alert through Slack or Microsoft Teams when a potential threat is detected.</span></p></li><li><p><span>The frontend retrieves and displays traffic metrics and incidents.</span></p></li><li><p><span>When an operator asks a question, the backend retrieves relevant information and provides it to the AI Agent.</span></p></li><li><p><span>The AI Agent returns a data-grounded summary or recommendation to the frontend.</span></p></li></ol><h2><span>5. Proposed Technology Stack</span></h2>
-Component | Proposed Technology
--- | --
-Programming Language | Python
-Backend Framework | FastAPI
-Data Processing | Pandas
-Machine Learning | scikit-learn
-Initial ML Algorithm | Isolation Forest
-AI Integration | Groq API or OpenAI API
-Frontend | React, TypeScript
-Data Visualization | Recharts
-Database | SQLite
-External Notifications | Slack API or Microsoft Teams
-Version Control | Git, GitHub
-API Testing | Postman
+# System Architecture
 
-<h2><span>6. Security and Design Considerations</span></h2><ul data-spread="false"><li><p><span>The AI Agent accesses system information only through controlled backend functions.</span></p></li><li><p><span>The MVP does not perform automatic IP blocking or network configuration changes.</span></p></li><li><p><span>Input data should be validated before processing.</span></p></li><li><p><span>API endpoints should validate incoming requests.</span></p></li><li><p><span>Relevant incidents and operator actions should be traceable.</span></p></li><li><p><span>System components should remain modular to support future extensions.</span></p></li></ul><h2><span>7. Future Architecture Extensions</span></h2><p><span>The architecture may later be extended to support:</span></p><ul data-spread="false"><li><p><span>Live network traffic collection.</span></p></li><li><p><span>PostgreSQL database.</span></p></li><li><p><span>Multiple monitored servers.</span></p></li><li><p><span>Advanced anomaly detection models.</span></p></li><li><p><span>User authentication and role-based access control.</span></p></li><li><p><span>Automated incident response.</span></p></li><li><p><span>Additional notification channels.</span></p></li><li><p><span>Advanced event correlation and root cause analysis.</span></p></li></ul><h2><span>8. Architecture Status</span></h2><p><strong><span>Status:</span></strong><span> Proposed architecture for the initial Proof of Concept.</span></p><p><span>The technology choices and component boundaries will be reviewed and confirmed before implementation.</span></p><!--EndFragment-->
-</body>
-</html>
+## 1. Overview
+
+CyberScout is designed as a modular application consisting of a frontend dashboard, backend API, data processing component, Machine Learning detection component, AI Agent integration, notification service, and database.
+
+The initial Proof of Concept (PoC) will use simulated network traffic data provided through CSV files.
+
+The architecture separates data processing, anomaly detection, AI-assisted investigation, and user interaction into distinct components.
+
+## 2. High-Level Architecture
+
+The proposed architecture consists of the following components:
+
+1. Frontend Dashboard
+2. Backend API
+3. Data Processing Component
+4. Machine Learning Detection Component
+5. AI Agent Integration
+6. Notification Service
+7. Database
+8. CSV Dataset
+
+## 3. Architecture Components
+
+### 3.1 Frontend Dashboard
+
+**Proposed technologies:**
+- React
+- TypeScript
+- Recharts
+
+**Responsibilities:**
+- Display traffic metrics and visualizations.
+- Display active alerts and incidents.
+- Provide incident details.
+- Allow operators to update incident statuses.
+- Provide an interface for interacting with the AI Agent.
+- Display data processing information.
+
+### 3.2 Backend API
+
+**Proposed technology:**
+- Python
+- FastAPI
+
+**Responsibilities:**
+- Provide API endpoints for frontend communication.
+- Coordinate data processing and anomaly detection.
+- Retrieve and store system information.
+- Provide controlled access to data for the AI Agent.
+- Trigger alert and notification workflows.
+
+The backend acts as the central communication layer between the frontend and the internal system components.
+
+### 3.3 Data Processing Component
+
+**Proposed technology:**
+- Python
+- Pandas
+
+**Responsibilities:**
+- Load CSV traffic datasets.
+- Validate incoming records.
+- Handle missing or invalid values.
+- Aggregate traffic records into time windows.
+- Calculate traffic metrics.
+- Prepare structured data for anomaly detection.
+
+### 3.4 Machine Learning Detection Component
+
+**Proposed technologies:**
+- Python
+- scikit-learn
+- Isolation Forest
+
+**Responsibilities:**
+- Analyze aggregated traffic metrics.
+- Identify unusual traffic patterns.
+- Calculate an Anomaly Score.
+- Provide information about metrics contributing to detected anomalies.
+- Support evaluation using labeled normal and simulated attack datasets.
+
+Isolation Forest is a proposed initial algorithm for anomaly detection. Its suitability will be evaluated using the available test data.
+
+### 3.5 AI Agent Integration
+
+**Proposed technologies:**
+- Python
+- LLM API, such as Groq API or OpenAI API
+
+**Responsibilities:**
+- Accept natural-language questions from operators.
+- Interpret incident investigation requests.
+- Retrieve relevant information through controlled backend functions.
+- Summarize incidents and historical information.
+- Generate recommendations based on available system data.
+
+The AI Agent will not have unrestricted direct database access. The backend will control which information can be retrieved and provided to the AI model.
+
+The AI Agent will provide recommendations only and will not execute network configuration changes in the MVP.
+
+### 3.6 Notification Service
+
+**Proposed technologies:**
+- Python
+- Slack API or Microsoft Teams integration
+
+**Responsibilities:**
+- Receive notification events from the backend.
+- Format incident notifications.
+- Send notifications to the configured external channel.
+- Include severity, event description, Anomaly Score, and a link to investigate the incident.
+- Support basic duplicate suppression.
+
+At least one external notification channel will be implemented in the MVP.
+
+### 3.7 Database
+
+**Proposed technology:**
+- SQLite for the initial PoC
+- PostgreSQL as a possible future option
+
+**Responsibilities:**
+- Store traffic analysis results.
+- Store detected anomalies and incidents.
+- Store incident statuses and history.
+- Store False Positive feedback.
+- Store notification and processing records.
+- Maintain relevant action history.
+
+### 3.8 CSV Dataset
+
+**Input format:**
+- CSV files containing simulated traffic records.
+
+**Responsibilities:**
+- Provide input data for the PoC.
+- Represent normal and simulated abnormal traffic.
+- Support testing and evaluation of the anomaly detection component.
+
+## 4. Component Communication
+
+The components communicate through the following workflow:
+
+1. The operator uploads a CSV file through the frontend.
+2. The frontend sends the file to the Backend API.
+3. The backend forwards the data to the Data Processing Component.
+4. The processed and aggregated metrics are passed to the ML Detection Component.
+5. The detection results are returned to the backend.
+6. The backend stores analysis results and detected incidents in the database.
+7. The Notification Service sends an alert through Slack or Microsoft Teams when a potential threat is detected.
+8. The frontend retrieves and displays traffic metrics and incidents.
+9. When an operator asks a question, the backend retrieves relevant information and provides it to the AI Agent.
+10. The AI Agent returns a data-grounded summary or recommendation to the frontend.
+
+## 5. Proposed Technology Stack
+
+| Component | Proposed Technology |
+|---|---|
+| Programming Language | Python |
+| Backend Framework | FastAPI |
+| Data Processing | Pandas |
+| Machine Learning | scikit-learn |
+| Initial ML Algorithm | Isolation Forest |
+| AI Integration | Groq API or OpenAI API |
+| Frontend | React, TypeScript |
+| Data Visualization | Recharts |
+| Database | SQLite |
+| External Notifications | Slack API or Microsoft Teams |
+| Version Control | Git, GitHub |
+| API Testing | Postman |
+
+## 6. Security and Design Considerations
+
+- The AI Agent accesses system information only through controlled backend functions.
+- The MVP does not perform automatic IP blocking or network configuration changes.
+- Input data should be validated before processing.
+- API endpoints should validate incoming requests.
+- Relevant incidents and operator actions should be traceable.
+- System components should remain modular to support future extensions.
+
+## 7. Future Architecture Extensions
+
+The architecture may later be extended to support:
+
+- Live network traffic collection.
+- PostgreSQL database.
+- Multiple monitored servers.
+- Advanced anomaly detection models.
+- User authentication and role-based access control.
+- Automated incident response.
+- Additional notification channels.
+- Advanced event correlation and root cause analysis.
+
+## 8. Architecture Status
+
+**Status:** Proposed architecture for the initial Proof of Concept.
+
+The technology choices and component boundaries will be reviewed and confirmed before implementation.
