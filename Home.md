@@ -1,37 +1,51 @@
-# CyberScout Wiki
+# CyberScout
 
-## Welcome
+## Intelligent Network Traffic Monitoring and Anomaly Detection System
 
-Welcome to the CyberScout project documentation.
+### Project Description
 
-CyberScout is an intelligent network traffic monitoring system designed to detect potential DDoS attacks and other network anomalies using Machine Learning (ML).
+CyberScout is an intelligent network traffic monitoring system designed to detect potential DDoS attacks and other abnormal network activity through traffic analysis and machine learning.
 
-The system also includes an AI Agent that supports incident investigation, historical data analysis, and security recommendations.
+The system combines machine learning-based anomaly detection, network traffic visualization, incident management, and an AI-powered assistant to help users investigate suspicious activity and understand potential security threats.
 
-## Project Goals
+CyberScout aims to provide a centralized environment for monitoring network traffic, identifying anomalies, receiving alerts, and supporting incident investigation.
 
-- Monitor network traffic and identify unusual patterns.
-- Detect potential DDoS attacks and other anomalies.
-- Analyze traffic metrics and suspicious activity.
-- Provide alerts and incident notifications.
-- Support security investigations through an AI Agent.
-- Visualize traffic data and manage security incidents.
+### Main Objectives
 
-## Project Documentation
+- Monitor and analyze network traffic.
+- Detect unusual traffic patterns and potential DDoS attacks using machine learning.
+- Visualize traffic metrics and detected anomalies through a dashboard.
+- Generate alerts when potentially suspicious activity is identified.
+- Provide an AI-powered assistant for incident investigation and analysis.
+- Help users understand detected anomalies through explanations and recommendations.
+- Maintain historical information about detected incidents and their status.
 
-The Wiki contains the following sections:
+### Development Goals
 
-- **Project Overview** – project concept, objectives, and main features.
-- **Functional Requirements** – detailed description of system functionality.
-- **PoC Scope** – planned Proof of Concept features and limitations.
-- **User Flow** – how users interact with CyberScout.
-- **System Architecture** – main components and their interactions.
-- **Technology Stack** – programming languages, frameworks, and tools.
-- **Data Flow** – how traffic data is processed and analyzed.
-- **Implementation Plan** – planned development stages.
+The project will be developed incrementally, with the goal of delivering a functional CyberScout application by the end of the mentorship program.
 
-## Current Project Status
+**Phase 1 – Proof of Concept (PoC)**
 
-**Status:** Planning and Proof of Concept preparation.
+Development of an initial prototype to validate the core technical approach, including traffic data processing, basic anomaly detection, initial visualization, and a demonstration of the main system workflow.
 
-The initial focus is on developing a working prototype using simulated network traffic data, basic anomaly detection, incident visualization, and AI-assisted investigation.
+**Phase 2 – Minimum Viable Product (MVP)**
+
+Development of the functional CyberScout application, integrating the main components:
+
+- Network traffic analysis and anomaly detection.
+- Dashboard for monitoring traffic and alerts.
+- Incident management and historical records.
+- AI-powered assistant for incident investigation.
+- Notifications through at least one external channel, such as Slack or Microsoft Teams.
+
+**Phase 3 – Future Development**
+
+After the mentorship program, the project may be extended independently with additional capabilities, such as advanced machine learning, automated incident response, multi-server monitoring, expanded user management, and other integrations.
+
+### Project Documentation
+
+The Wiki contains the main documentation describing the project concept, requirements, prototype scope, user workflow, system architecture, technology stack, data flow, and implementation plan.
+
+### Current Project Focus
+
+The immediate development focus is the preparation of the architectural diagram, user flow diagram, and initial Proof of Concept, followed by the development of the functional MVP.
