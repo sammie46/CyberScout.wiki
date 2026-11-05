@@ -1,44 +1,55 @@
 # Functional Requirements
 
-This page describes the main functional requirements of CyberScout for the initial MVP.
+## 1. Introduction
 
-## 1. Machine Learning Detection
+This document describes the functional requirements of CyberScout, an intelligent network traffic monitoring and anomaly detection system.
 
-The system shall analyze network traffic data and identify potential anomalies.
+The requirements define the main capabilities of the application and are organized according to the planned development phases:
 
-### 1.1 Traffic Monitoring Metrics
+- Proof of Concept (PoC)
+- Minimum Viable Product (MVP)
+- Future Development
 
-The system shall monitor:
+## 2. Network Traffic Data Processing
 
-- Total number of requests
-- Number of unique source IP addresses
-- HTTP status codes
-- Requests per second (RPS)
-- Endpoint distribution
-- Success Rate
-- Error Rate
-- Latency, when available in the dataset
-- Inbound and outbound traffic, when suitable data is available
+### 2.1. PoC Requirements
 
-### 1.2 Anomaly Detection
+- The system shall load network traffic data from CSV files.
+- The system shall validate the input data before processing.
+- The system shall identify missing or invalid values.
+- The system shall process traffic records and organize them into time windows.
+- The system shall calculate basic traffic metrics.
 
-The system shall:
+### 2.2. MVP Requirements
 
-- Detect unusual traffic spikes.
-- Analyze traffic in defined time windows (e.g. one-minute intervals).
-- Compare current traffic with a dynamic baseline.
-- Calculate an Anomaly Score representing the degree of deviation from expected behavior.
-- Provide an explanation of the metrics contributing to a detected anomaly.
+- The system shall process uploaded traffic datasets.
+- The system shall calculate and store traffic statistics.
+- The system shall monitor data processing status.
+- The system shall maintain historical traffic information for analysis.
 
-A Confidence Score shall only be displayed if a suitable validation and calibration methodology is implemented.
+## 3. Machine Learning and Anomaly Detection
 
-### 1.3 Feedback and Model Evaluation
+### 3.1. PoC Requirements
 
-The system shall allow users to mark detected events as False Positive.
+- The system shall analyze traffic metrics to identify unusual patterns.
+- The system shall detect significant traffic spikes.
+- The system shall demonstrate basic anomaly detection using a machine learning algorithm.
+- The system shall display detected anomalies and their relevant metrics.
 
-This feedback shall be stored for future model evaluation and controlled model improvement.
+### 3.2. MVP Requirements
 
-Model performance shall be evaluated using appropriate metrics when labeled test data is available:
+- The system shall detect potential DDoS attacks and other abnormal traffic patterns.
+- The system shall monitor total requests, requests per second (RPS), unique IP addresses, HTTP status codes, and endpoint distribution.
+- The system shall monitor success rate and error rate.
+- The system shall calculate an anomaly score indicating the degree of deviation from expected traffic behavior.
+- The system shall provide information about the metrics contributing to an anomaly.
+- The system shall use a dynamic baseline to account for changes in normal traffic patterns.
+- The system shall support analysis across configurable time windows.
+- The system shall store user feedback about false positive detections for future model evaluation.
+
+### 3.3. Model Evaluation
+
+When labeled validation data is available, the system shall support evaluation using:
 
 - Precision
 - Recall
@@ -46,124 +57,127 @@ Model performance shall be evaluated using appropriate metrics when labeled test
 - False Positive Rate
 - Detection Latency
 
-## 2. AI Agent
+A confidence indicator shall only be displayed if a suitable validation and calibration methodology is implemented.
 
-The system shall provide an AI-powered conversational interface.
+## 4. Dashboard and Traffic Visualization
 
-The AI Agent shall:
+### 4.1. PoC Requirements
 
-- Accept natural-language questions.
-- Retrieve relevant information from processed and stored CyberScout data through controlled backend access.
-- Assist with incident investigation.
-- Analyze suspicious IP addresses, endpoints, traffic metrics, and time intervals.
-- Retrieve historical incident information.
-- Provide proactive insights based on available data.
-- Recommend possible actions, such as inspecting suspicious IPs or applying rate limiting.
+- The system shall display basic traffic statistics.
+- The system shall visualize detected anomalies.
+- The system shall provide a simple overview of the analysis results.
 
-The AI Agent shall not execute automatic network configuration changes in the MVP.
+### 4.2. MVP Requirements
 
-Its responses shall be limited to the CyberScout domain and grounded in available system data.
+- The dashboard shall display active alerts ordered by severity or priority.
+- The system shall visualize traffic, requests, and errors over time.
+- The dashboard shall provide time filters such as 24 hours, 7 days, and 30 days.
+- The system shall display an activity heatmap by day and hour.
+- The dashboard shall display relevant network traffic metrics.
+- The user shall be able to access detailed information about detected incidents.
 
-## 3. Alerts and Notifications
+## 5. Alert and Notification Management
 
-The system shall generate alerts when potential threats or significant anomalies are detected.
+### 5.1. PoC Requirements
 
-Notifications shall include:
+- The prototype shall demonstrate alert generation when an anomaly is detected.
+- The prototype may use a basic notification mechanism to demonstrate the alert workflow.
 
-- Event or problem type
-- Severity level
-- Anomaly Score or validated Confidence Indicator
-- AI-generated summary
-- Link to investigate the event in the dashboard
+### 5.2. MVP Requirements
 
-The system shall support the following severity levels:
+- The system shall automatically generate alerts for detected potential threats and abnormal events.
+- The system shall support the severity levels Critical, High, Medium, and Low.
+- Alerts shall include the event type, severity, anomaly score or validated confidence indicator, and an AI-generated summary when available.
+- The system shall support external notifications through Slack or Microsoft Teams.
+- Integration with at least one external notification channel, such as Slack or Microsoft Teams.
+- Notifications shall include an option to open the relevant incident in the dashboard.
+- The system shall provide basic duplicate suppression for repeated notifications related to the same ongoing anomaly.
 
-- Critical
-- High
-- Medium
-- Low
+## 6. Incident Management
 
-The MVP shall include integration with at least one external notification channel, such as Slack or Microsoft Teams.
+### 6.1. MVP Requirements
 
-Basic duplicate suppression shall prevent repeated notifications for the same ongoing anomaly.
+- The system shall create incident records based on detected anomalies.
+- The user shall be able to view incident details.
+- The system shall support the following incident statuses:
+  - New
+  - Investigating
+  - Resolved
+  - False Positive
+- The system shall maintain incident history.
+- Incident details shall include relevant traffic metrics, suspicious IP addresses, affected endpoints, and detection information.
+- The system shall display the top five suspicious or most active IP addresses when the available data supports this analysis.
+- The system shall provide an AI-generated incident summary and recommendations when available.
 
-## 4. Dashboard and Incident Management
+## 7. AI-powered Assistant
 
-The system shall provide a dashboard for monitoring traffic and managing incidents.
+### 7.1. PoC Requirements
 
-### 4.1 Dashboard Overview
+- The prototype shall demonstrate an initial AI-assisted explanation of detected anomalies.
+- The AI component shall retrieve information through the application backend.
 
-The dashboard shall display:
+### 7.2. MVP Requirements
 
-- Active alerts sorted by severity or priority
-- Traffic trends
-- Request volume
-- Error metrics
-- Activity Heatmap by day and hour
-- Filters for 24 hours, 7 days, and 30 days
+- The system shall provide a natural language chat interface.
+- The AI assistant shall help users investigate detected incidents.
+- The assistant shall retrieve relevant traffic metrics, logs, IP addresses, endpoints, and incident information through controlled backend access.
+- The assistant shall provide explanations and recommendations based on available system data.
+- The assistant shall support historical incident lookups.
+- The assistant shall provide proactive insights when relevant information is available.
+- The assistant shall remain focused on CyberScout functionality, network traffic, anomalies, and security incidents.
+- The assistant shall not present unsupported assumptions as confirmed facts.
+- Recommended actions, such as inspecting an IP address or applying rate limiting, shall be suggestions only. Automatic network changes are outside the MVP scope.
 
-### 4.2 Incident Details
+## 8. False Positive Feedback
 
-Each incident shall include:
+### MVP Requirements
 
-- Incident severity and status
-- Top suspicious or active IP addresses (up to five)
-- Request counts and frequency
-- Affected endpoints
-- Probable attack type, when supported by available data
-- Relevant metric changes
-- AI-generated summary and recommendations
+- The user shall be able to mark a detected anomaly as a false positive.
+- The system shall store this feedback as labeled information.
+- The collected feedback shall be available for future model evaluation and controlled model improvement.
+- The model shall not be automatically retrained immediately after every feedback submission.
 
-### 4.3 Incident Lifecycle
+## 9. System Administration and Processing Monitoring
 
-The system shall support the following incident statuses:
+### MVP Requirements
 
-- New
-- Investigating
-- Resolved
-- False Positive
+- The system shall provide a basic administrator profile interface.
+- Full authentication and role-based access control are outside the MVP scope.
+- The system shall display data processing information, including the number of loaded and processed records, the last successful import, and processing errors.
+- The system shall maintain records of relevant system actions.
 
-The system shall maintain incident history.
+## 10. Non-Functional Requirements
 
-### 4.4 AI Chat
+The system should satisfy the following non-functional requirements:
 
-The dashboard shall include a collapsible AI chat interface for incident-related questions.
+- **Performance:** Traffic data processing and dashboard operations should complete within reasonable time limits.
+- **Reliability:** The system should handle invalid input data and processing errors without unexpected failure.
+- **Security:** Access to system data and external integrations should be handled securely.
+- **Modularity:** System components should be organized so they can be developed and maintained independently.
+- **Traceability:** Relevant incidents, alerts, and system actions should be recorded.
+- **Scalability:** The architecture should allow future expansion to larger datasets and additional monitoring capabilities.
 
-### 4.5 User Profile
+## 11. Future Development
 
-The MVP shall include a static Admin profile without full authentication functionality.
+The following capabilities are not mandatory for the MVP and may be considered after the mentorship program:
 
-## 5. Data Processing and Storage
+- Jira integration.
+- Internal notification center.
+- Advanced incident investigation and reporting.
+- PDF and CSV report export.
+- Advanced machine learning models.
+- Root Cause Analysis (RCA).
+- Event correlation.
+- Automated incident response.
+- Multi-server monitoring.
+- Network topology visualization.
+- User management and role-based access control.
+- Advanced session security and audit capabilities.
 
-The MVP shall use CSV files or simulated traffic logs instead of direct production network integration.
+## 12. Scope Limitations
 
-The system shall:
+The initial development will focus on CSV-based traffic data and simulated scenarios rather than production network monitoring.
 
-- Validate incoming data.
-- Process and aggregate traffic records.
-- Store alerts, analyses, and incidents.
-- Track processing information, including loaded and processed rows.
-- Record the last successful import and processing errors.
-- Maintain an action history or audit log.
+The MVP will provide detection, visualization, notifications, and investigation support. It will not automatically block IP addresses or modify network configurations.
 
-## 6. Non-Functional Requirements
-
-The system should consider the following non-functional requirements:
-
-- **Performance:** Process traffic data and display results efficiently.
-- **Reliability:** Handle invalid data and processing errors appropriately.
-- **Security:** Protect stored information and control access to system data.
-- **Modularity:** Separate detection, processing, API, AI, and dashboard components.
-- **Traceability:** Maintain records of incidents, feedback, and relevant actions.
-- **Scalability:** Allow future expansion to larger datasets and multiple servers.
-
-## 7. MVP Limitations
-
-The initial MVP will not include:
-
-- Automatic blocking of suspicious IP addresses.
-- Automatic network configuration changes.
-- Direct production network monitoring.
-- Full user authentication and role-based access control.
-
-These capabilities may be considered in future development phases.
+Network metrics such as packet loss will only be included if an appropriate data source is available.
