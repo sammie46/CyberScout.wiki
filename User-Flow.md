@@ -1,129 +1,163 @@
 # User Flow
 
-## 1. Overview
+## 1. Introduction
 
-This page describes the expected interaction between a CyberScout operator and the system.
+This document describes the main user interactions with CyberScout and the expected workflow when monitoring network traffic and investigating potential security incidents.
 
-The main user flow covers traffic data processing, anomaly detection, alert generation, incident investigation, and incident resolution.
+The user flow illustrates how a user interacts with the application, from accessing the dashboard and loading traffic data to reviewing detected anomalies and investigating incidents.
+
+The initial workflow is based on CSV data input. The same general workflow will be extended as the application evolves towards the MVP.
 
 ## 2. Main User Flow
 
-### Step 1: Access the Dashboard
+The main CyberScout workflow consists of the following steps:
 
-The operator opens the CyberScout dashboard.
+1. User opens the CyberScout application.
+2. The system displays the main dashboard.
+3. User uploads a CSV file containing network traffic or log data.
+4. The system validates the uploaded data.
+5. If the data is invalid, the system displays an error message and requests valid input.
+6. If the data is valid, the system processes and aggregates the traffic records.
+7. The system calculates traffic metrics.
+8. The machine learning module analyzes the processed data.
+9. The system determines whether an anomaly has been detected.
+10. If no anomaly is detected, the results are displayed on the dashboard.
+11. If a potential anomaly is detected, the system creates an alert.
+12. The user receives a notification through the configured notification channel.
+13. The user opens the relevant alert or incident in the dashboard.
+14. The user reviews the incident details and related traffic metrics.
+15. The user can ask the AI assistant to investigate the incident.
+16. The AI assistant retrieves relevant information through the backend and provides an explanation and recommendations.
+17. The user reviews the information and updates the incident status.
+18. The incident information is stored for historical reference.
 
-The dashboard displays:
-- Active alerts
-- Traffic overview
-- Recent incidents
-- Key monitoring metrics
+## 3. Detailed User Interaction
 
-### Step 2: Load Traffic Data
+### 3.1. Accessing the Dashboard
 
-The system receives traffic data from a CSV file.
+The user opens CyberScout and accesses the main dashboard.
 
-The operator initiates the data import process.
+The dashboard provides an overview of traffic activity, active alerts, and relevant system information.
 
-The system validates and processes the uploaded data.
+### 3.2. Uploading Traffic Data
 
-### Step 3: Analyze Traffic
+The user uploads a CSV file containing network traffic or HTTP log records.
 
-The system aggregates traffic records into defined time windows and calculates relevant metrics.
+The system validates the file structure and checks whether the required data fields are available.
 
-The Machine Learning Detection component analyzes the aggregated data and identifies potential anomalies.
+If validation fails, the system informs the user about the problem.
 
-### Step 4: Detect an Anomaly
+### 3.3. Traffic Analysis
 
-If unusual traffic behavior is detected, the system creates a potential security event.
+After successful validation, the system processes the uploaded records and calculates traffic metrics.
 
-The event includes:
-- Anomaly Score
-- Severity level
-- Relevant traffic metrics
-- Contributing factors
+The processed information is passed to the machine learning detection module for analysis.
 
-### Step 5: Notify the Operator
+### 3.4. Anomaly Detection
 
-The system sends a notification through the configured external channel, such as Slack or Microsoft Teams.
+The detection module analyzes traffic behavior and identifies potential anomalies.
 
-The notification contains a short event description and a link to investigate the event in the dashboard.
+The system displays the detection results and relevant metrics.
 
-### Step 6: Investigate the Incident
+If an anomaly is detected, the system generates an alert.
 
-The operator opens the incident details from the dashboard.
+### 3.5. Alert and Notification
 
-The operator can review:
-- Suspicious IP addresses
-- Request frequency
-- Affected endpoints
-- Traffic metric changes
-- Anomaly explanation
+The user can review alerts through the dashboard.
 
-### Step 7: Use the AI Agent
+In the MVP, the system will also send notifications through at least one external channel, such as Slack or Microsoft Teams.
 
-The operator opens the AI chat and asks questions about the incident.
+The notification provides a summary of the detected event and a link to the relevant incident in CyberScout.
 
-The AI Agent retrieves relevant information through the backend and provides:
-- Incident summaries
-- Historical context
-- Analysis of suspicious activity
-- Recommendations for further investigation
+### 3.6. Incident Investigation
 
-### Step 8: Update Incident Status
+The user opens an incident to review its details.
 
-After reviewing the available information, the operator updates the incident status.
+Available information may include:
 
-Possible statuses:
+- Detection timestamp.
+- Anomaly score.
+- Relevant traffic metrics.
+- Suspicious source IP addresses.
+- Affected endpoints.
+- Detection explanation.
+
+### 3.7. AI-assisted Investigation
+
+The user interacts with the AI assistant using natural language questions.
+
+The assistant retrieves relevant information through the backend and provides explanations and recommendations based on the available system data.
+
+The user remains responsible for reviewing the recommendations and deciding what actions to take.
+
+### 3.8. Incident Status Management
+
+After reviewing the incident, the user can update its status.
+
+Available statuses:
+
 - New
 - Investigating
 - Resolved
 - False Positive
 
-The system stores the updated status and relevant activity history.
+The system stores the updated incident information for future reference.
 
-## 3. Alternative Flows
+## 4. Alternative User Flows
 
-### 3.1 No Anomaly Detected
+### 4.1. Invalid Data
 
-If no unusual behavior is detected, the system stores the analysis results and updates the dashboard without generating a security incident notification.
+If the uploaded CSV file is invalid or does not contain the required fields:
 
-### 3.2 False Positive
+1. The system detects the validation problem.
+2. The system displays an informative error message.
+3. The user corrects the input file.
+4. The user uploads the corrected file again.
 
-If the operator determines that an event is not a real threat, the operator marks it as False Positive.
+### 4.2. No Anomaly Detected
 
-The feedback is stored for future model evaluation and controlled improvement.
+If the analysis does not identify an anomaly:
 
-### 3.3 Data Validation Error
+1. The system completes the analysis.
+2. The results are displayed on the dashboard.
+3. No security incident is created for that analysis.
+4. The user can review the traffic statistics.
 
-If the uploaded CSV file contains invalid or incomplete data, the system reports the processing error to the operator.
+### 4.3. False Positive
 
-## 4. User Flow Summary
+If the user determines that a detected anomaly is not a real threat:
 
-The main interaction can be summarized as:
+1. The user opens the relevant incident.
+2. The user marks it as False Positive.
+3. The system updates the incident status.
+4. The feedback is stored for future model evaluation.
 
-1. Operator opens the dashboard.
-2. Operator loads traffic data.
-3. System validates and processes the data.
-4. ML component analyzes traffic.
-5. System detects a potential anomaly.
-6. System creates an incident and sends a notification.
-7. Operator investigates the incident.
-8. Operator uses the AI Agent for additional analysis.
-9. Operator updates the incident status.
+## 5. PoC and MVP User Flow
 
-## 5. User Role
+### PoC
 
-The initial MVP focuses on a single primary user role:
+The initial prototype will demonstrate the basic workflow:
 
-**Admin / Operator**
+- Upload CSV data.
+- Validate and process records.
+- Calculate traffic metrics.
+- Detect potential anomalies.
+- Display detection results.
+- Demonstrate basic alert generation.
 
-The user can:
-- Access the dashboard.
-- Import traffic data.
-- Review traffic metrics.
-- Investigate incidents.
-- Interact with the AI Agent.
-- Update incident statuses.
-- Provide False Positive feedback.
+### MVP
 
-Full authentication and role-based access control are outside the initial MVP scope.
+The MVP will extend the workflow with:
+
+- A functional monitoring dashboard.
+- External alert notifications.
+- Incident creation and status management.
+- Historical incident records.
+- AI-assisted incident investigation.
+- Integrated user interaction between the main system components.
+
+## 6. Expected Outcome
+
+The user flow provides a clear overview of how users will interact with CyberScout.
+
+It also serves as the basis for the user flow diagram and helps define the interactions that must be implemented during PoC and MVP development.
