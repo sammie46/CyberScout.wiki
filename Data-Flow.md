@@ -1,155 +1,201 @@
 # Data Flow
 
-## 1. Overview
+## 1. Introduction
 
-This page describes how data moves through the CyberScout system, from CSV traffic data ingestion to anomaly detection, incident storage, dashboard visualization, AI-assisted investigation, and external notifications.
+This document describes how data moves through the CyberScout system, from the initial input to processing, anomaly detection, storage, and presentation to the user.
 
-The initial PoC uses simulated traffic data instead of live production network traffic.
+The data flow is designed to support the main system components and ensure that traffic information is processed in a structured and consistent way.
 
-## 2. Data Input
+The initial implementation will use CSV files containing network traffic or HTTP log records. The same general processing pipeline will be extended as the application evolves into the MVP.
 
-The process starts with a CSV file containing simulated network or HTTP traffic records.
+## 2. High-Level Data Flow
 
-Possible fields include:
+The main CyberScout data flow consists of the following stages:
+
+1. Data Input
+2. Data Validation
+3. Data Preprocessing
+4. Time-Window Aggregation
+5. Feature Extraction
+6. Machine Learning Analysis
+7. Result Storage
+8. Dashboard Visualization
+9. Alert and Notification Generation
+10. AI-assisted Incident Investigation
+
+## 3. Data Input
+
+The initial prototype will receive traffic data through CSV files uploaded by the user.
+
+The input data may contain fields such as:
 
 - Timestamp
 - Source IP address
-- Endpoint
+- Destination IP address
+- Endpoint or requested URL
 - HTTP status code
 - Request information
-- Latency, if available
 
-The dataset may contain normal traffic and simulated abnormal traffic.
+The availability of individual fields will depend on the selected dataset.
 
-## 3. Data Validation and Preprocessing
+## 4. Data Validation
 
-The CSV data is loaded by the backend and passed to the Data Processing Component.
+Before processing, the system validates the input data.
 
-The component performs:
+Validation includes:
 
-- Input format validation.
-- Column and data type checks.
-- Missing value handling.
-- Invalid record detection.
-- Data cleaning and preprocessing.
+- Checking the file format.
+- Checking whether required columns are available.
+- Identifying missing values.
+- Identifying invalid timestamps and values.
+- Checking whether records can be processed.
 
-Invalid records are handled according to the defined validation rules.
+If validation fails, the system reports the problem and prevents invalid data from continuing through the processing pipeline.
 
-## 4. Traffic Aggregation and Feature Extraction
+## 5. Data Preprocessing
 
-After preprocessing, traffic records are grouped into defined time windows, for example one-minute intervals.
+After successful validation, the system prepares the data for analysis.
 
-The system calculates relevant features:
+Preprocessing may include:
 
-- Total requests
-- Requests per second (RPS)
-- Number of unique source IP addresses
-- HTTP status code distribution
-- Success Rate
-- Error Rate
-- Endpoint distribution
-- Average latency, when available
+- Converting timestamps into a consistent format.
+- Handling missing or invalid values.
+- Normalizing relevant fields.
+- Removing or handling duplicate records when appropriate.
+- Preparing records for time-based aggregation.
 
-These aggregated metrics form the input for the anomaly detection component.
+## 6. Time-Window Aggregation
 
-## 5. Dynamic Baseline and Anomaly Detection
+Traffic records are grouped into time windows, such as one-minute intervals.
 
-The processed metrics are analyzed by the Machine Learning Detection Component.
+This allows the system to analyze traffic behavior over time instead of evaluating each record independently.
 
-The system compares traffic behavior with an expected baseline.
+The aggregation process calculates relevant metrics for each time window.
 
-The initial approach may use Isolation Forest from scikit-learn to identify unusual patterns.
+## 7. Feature Extraction
 
-The detection component produces:
+The system extracts traffic features used by the anomaly detection module.
 
-- Anomaly indicator
-- Anomaly Score
-- Relevant contributing metrics
-- Detection timestamp
+Initial features may include:
 
-A dynamic baseline may account for recurring hourly or daily traffic patterns when sufficient historical data is available.
+- Total number of requests.
+- Requests per second (RPS).
+- Number of unique source IP addresses.
+- HTTP status code distribution.
+- Success rate.
+- Error rate.
+- Request distribution by endpoint.
 
-A traffic increase alone does not automatically mean a DDoS attack.
+These features provide a structured representation of traffic behavior for further analysis.
 
-## 6. Result Storage
+## 8. Machine Learning Analysis
 
-The backend receives the analysis results and stores relevant information in the database.
+The extracted features are passed to the machine learning module.
+
+The module analyzes traffic patterns and identifies deviations from expected behavior.
+
+The initial implementation may use Isolation Forest to identify unusual combinations of traffic metrics.
+
+The detection results may include:
+
+- Anomaly indicator.
+- Anomaly score.
+- Relevant traffic metrics.
+- Information about the observed deviation.
+
+A dynamic baseline may be used to compare current traffic behavior with historical patterns when sufficient data is available.
+
+## 9. Result Storage
+
+After analysis, the backend stores the relevant results in the database.
 
 Stored information may include:
 
-- Traffic metrics
-- Anomaly detection results
-- Incident details
-- Severity level
-- Incident status
-- False Positive feedback
-- Processing history
+- Traffic metrics.
+- Analysis timestamps.
+- Anomaly detection results.
+- Generated alerts.
+- Incident information.
+- Incident status changes.
+- False positive feedback.
 
-## 7. Dashboard Visualization
+This information supports dashboard visualization, historical analysis, and incident investigation.
+
+## 10. Dashboard Visualization
 
 The frontend retrieves processed information through the backend API.
 
 The dashboard displays:
 
-- Traffic trends
-- Request volume
-- Error metrics
-- Active alerts
-- Detected incidents
-- Anomaly Scores
-- Relevant incident details
+- Traffic metrics.
+- Traffic trends over time.
+- Detected anomalies.
+- Active alerts.
+- Incident information.
+- Historical records.
 
-## 8. Notification Flow
+The user can access relevant information and investigate detected events.
 
-When a potential anomaly is detected, the backend triggers the Notification Service.
+## 11. Alert and Notification Flow
 
-The service sends an alert through the configured external channel, such as Slack or Microsoft Teams.
+When the system identifies a potential anomaly, the backend generates an alert based on the detection result.
 
-The notification includes:
+The alert information is passed to the notification service.
 
-- Event description
-- Severity level
-- Anomaly Score
-- AI-generated summary, when available
-- Link to investigate the event in the dashboard
+For the MVP, notifications will be delivered through at least one external channel, such as Slack or Microsoft Teams.
 
-Basic duplicate suppression is used for repeated notifications about the same ongoing anomaly.
+A notification may include:
 
-## 9. AI Agent Data Flow
+- Event type.
+- Severity.
+- Detection timestamp.
+- Anomaly score or validated confidence indicator.
+- AI-generated summary, when available.
+- Link to the relevant incident in the dashboard.
 
-When an operator asks a question through the AI chat:
+Basic duplicate suppression will help prevent repeated notifications for the same ongoing anomaly.
 
-1. The frontend sends the question to the backend.
-2. The backend identifies the relevant information required.
-3. The backend retrieves permitted data from the database.
-4. Relevant context is provided to the LLM API.
-5. The AI Agent generates a response based on the supplied information.
-6. The backend returns the response to the frontend.
-7. The dashboard displays the result to the operator.
+## 12. AI Assistant Data Flow
 
-The AI Agent does not have unrestricted direct database access.
+When a user asks the AI assistant to investigate an incident:
 
-## 10. False Positive Feedback Flow
+1. The user submits a natural language question through the frontend.
+2. The request is sent to the backend.
+3. The backend identifies the relevant information required for the investigation.
+4. The backend retrieves authorized traffic metrics, logs, and incident information.
+5. The relevant information is provided to the LLM service.
+6. The LLM generates an explanation or recommendation based on the retrieved data.
+7. The backend returns the response to the frontend.
 
-When an operator marks an incident as False Positive:
+The AI assistant does not have direct database access. All information retrieval is controlled by the backend.
 
-1. The frontend sends the status update to the backend.
-2. The backend updates the incident record.
-3. The feedback is stored in the database.
-4. The labeled information can be used for future model evaluation and controlled improvement.
+## 13. PoC Data Flow
 
-The model is not automatically retrained after every individual feedback action.
+The initial PoC will implement a simplified data processing pipeline:
 
-## 11. End-to-End Data Flow Summary
+CSV Input → Data Validation → Preprocessing → Time-Window Aggregation → Feature Extraction → Anomaly Detection → Results Visualization
 
-The main processing sequence is:
+The PoC may also demonstrate basic alert generation and an initial AI-assisted explanation, depending on the implementation scope.
 
-CSV Dataset → Data Validation → Preprocessing → Time-Window Aggregation → Feature Extraction → Dynamic Baseline and ML Detection → Result Storage → Dashboard Visualization and Notifications.
+## 14. MVP Data Flow
 
-The AI Agent retrieves relevant stored information through controlled backend access when an operator requests an investigation.
+The MVP will extend the initial pipeline with:
 
-## 12. Data Flow Status
+- Persistent storage of traffic metrics and detection results.
+- Dashboard integration.
+- Alert and external notification delivery.
+- Incident creation and management.
+- Historical data retrieval.
+- AI-assisted incident investigation.
+- False positive feedback storage.
 
-**Status:** Proposed data flow for the initial Proof of Concept.
+## 15. Future Extensions
 
-The exact dataset format, feature selection, and processing implementation will be confirmed during development.
+After the MVP, the data flow may be extended to support:
+
+- Live network traffic collection.
+- Multiple data sources and monitored servers.
+- Advanced event correlation.
+- More complex feature extraction.
+- Automated reporting.
+- Additional external integrations.
