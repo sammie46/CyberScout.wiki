@@ -1,200 +1,206 @@
 # System Architecture
 
-## 1. Overview
+## 1. Introduction
 
-CyberScout is designed as a modular application consisting of a frontend dashboard, backend API, data processing component, Machine Learning detection component, AI Agent integration, notification service, and database.
+The CyberScout architecture defines the main system components, their responsibilities, and the communication between them.
 
-The initial Proof of Concept (PoC) will use simulated network traffic data provided through CSV files.
+The system follows a modular architecture in which data processing, machine learning detection, backend services, user interface, AI-assisted investigation, and notification services are separated into logical components.
 
-The architecture separates data processing, anomaly detection, AI-assisted investigation, and user interaction into distinct components.
+The architecture will initially be implemented as a Proof of Concept and progressively extended into a functional Minimum Viable Product (MVP).
 
 ## 2. High-Level Architecture
 
-The proposed architecture consists of the following components:
+CyberScout consists of the following main components:
 
-1. Frontend Dashboard
-2. Backend API
-3. Data Processing Component
-4. Machine Learning Detection Component
-5. AI Agent Integration
-6. Notification Service
-7. Database
-8. CSV Dataset
+1. Frontend – user interface and dashboard.
+2. Backend API – central communication layer and application logic.
+3. Data Processing Module – input validation, preprocessing, and traffic metric calculation.
+4. Machine Learning Module – anomaly detection and scoring.
+5. Database – storage of traffic metrics, alerts, incidents, and historical information.
+6. AI Assistant – AI-powered incident investigation and explanations.
+7. Notification Service – delivery of alerts through external channels.
 
 ## 3. Architecture Components
 
-### 3.1 Frontend Dashboard
+### 3.1. Frontend
 
-**Proposed technologies:**
-- React
-- TypeScript
-- Recharts
+**Proposed technologies:** React and TypeScript.
 
-**Responsibilities:**
-- Display traffic metrics and visualizations.
-- Display active alerts and incidents.
-- Provide incident details.
-- Allow operators to update incident statuses.
-- Provide an interface for interacting with the AI Agent.
-- Display data processing information.
+The frontend provides the user interface through which users interact with CyberScout.
 
-### 3.2 Backend API
+Main responsibilities:
 
-**Proposed technology:**
-- Python
-- FastAPI
+- Display the monitoring dashboard.
+- Visualize traffic metrics and detected anomalies.
+- Display alerts and incident information.
+- Provide incident investigation views.
+- Provide the AI assistant chat interface.
+- Allow users to review and update incident statuses.
 
-**Responsibilities:**
-- Provide API endpoints for frontend communication.
-- Coordinate data processing and anomaly detection.
-- Retrieve and store system information.
-- Provide controlled access to data for the AI Agent.
-- Trigger alert and notification workflows.
+### 3.2. Backend API
+
+**Proposed technology:** Python with FastAPI.
 
 The backend acts as the central communication layer between the frontend and the internal system components.
 
-### 3.3 Data Processing Component
+Main responsibilities:
 
-**Proposed technology:**
-- Python
-- Pandas
+- Expose API endpoints to the frontend.
+- Handle CSV file uploads.
+- Coordinate data processing and anomaly detection.
+- Retrieve and store application data.
+- Manage alerts and incidents.
+- Provide controlled access to system information for the AI assistant.
+- Coordinate external notification requests.
 
-**Responsibilities:**
-- Load CSV traffic datasets.
-- Validate incoming records.
+The backend is responsible for enforcing application logic and controlling access to stored data.
+
+### 3.3. Data Processing Module
+
+**Proposed technology:** Python with Pandas.
+
+This module is responsible for preparing traffic data for analysis.
+
+Main responsibilities:
+
+- Load and validate traffic records.
 - Handle missing or invalid values.
-- Aggregate traffic records into time windows.
-- Calculate traffic metrics.
-- Prepare structured data for anomaly detection.
+- Convert and normalize timestamps.
+- Aggregate records into time windows.
+- Calculate traffic metrics and machine learning features.
 
-### 3.4 Machine Learning Detection Component
+### 3.4. Machine Learning Module
 
-**Proposed technologies:**
-- Python
-- scikit-learn
-- Isolation Forest
+**Proposed technologies:** Python and scikit-learn.
 
-**Responsibilities:**
-- Analyze aggregated traffic metrics.
-- Identify unusual traffic patterns.
-- Calculate an Anomaly Score.
-- Provide information about metrics contributing to detected anomalies.
-- Support evaluation using labeled normal and simulated attack datasets.
+The machine learning module analyzes processed traffic metrics and identifies unusual patterns.
 
-Isolation Forest is a proposed initial algorithm for anomaly detection. Its suitability will be evaluated using the available test data.
+The initial approach may use Isolation Forest for anomaly detection.
 
-### 3.5 AI Agent Integration
+Main responsibilities:
 
-**Proposed technologies:**
-- Python
-- LLM API, such as Groq API or OpenAI API
+- Analyze aggregated traffic features.
+- Identify deviations from expected traffic behavior.
+- Generate anomaly scores.
+- Provide detection results to the backend.
 
-**Responsibilities:**
-- Accept natural-language questions from operators.
-- Interpret incident investigation requests.
-- Retrieve relevant information through controlled backend functions.
-- Summarize incidents and historical information.
-- Generate recommendations based on available system data.
+Isolation Forest provides anomaly detection results, not a calibrated probability that an event is a DDoS attack. Any confidence indicator will require a separate validation and calibration approach.
 
-The AI Agent will not have unrestricted direct database access. The backend will control which information can be retrieved and provided to the AI model.
+### 3.5. Database
 
-The AI Agent will provide recommendations only and will not execute network configuration changes in the MVP.
+**Proposed technology:** SQLite for the initial prototype, with PostgreSQL as a possible option for later development.
 
-### 3.6 Notification Service
+The database stores information required by the application.
 
-**Proposed technologies:**
-- Python
-- Slack API or Microsoft Teams integration
+Expected data includes:
 
-**Responsibilities:**
-- Receive notification events from the backend.
-- Format incident notifications.
-- Send notifications to the configured external channel.
-- Include severity, event description, Anomaly Score, and a link to investigate the incident.
-- Support basic duplicate suppression.
+- Traffic metrics.
+- Analysis results.
+- Detected anomalies.
+- Alerts and incidents.
+- Incident status changes.
+- Historical records.
+- False positive feedback.
+- Relevant system activity.
 
-At least one external notification channel will be implemented in the MVP.
+### 3.6. AI Assistant
 
-### 3.7 Database
+**Proposed technology:** An LLM API, such as Groq or OpenAI, integrated through the backend.
 
-**Proposed technology:**
-- SQLite for the initial PoC
-- PostgreSQL as a possible future option
+The AI assistant supports users during incident investigation.
 
-**Responsibilities:**
-- Store traffic analysis results.
-- Store detected anomalies and incidents.
-- Store incident statuses and history.
-- Store False Positive feedback.
-- Store notification and processing records.
-- Maintain relevant action history.
+Main responsibilities:
 
-### 3.8 CSV Dataset
+- Interpret natural language questions.
+- Retrieve relevant information through backend-controlled functions.
+- Summarize detected anomalies and incidents.
+- Explain relevant traffic metrics.
+- Provide recommendations based on available system data.
 
-**Input format:**
-- CSV files containing simulated traffic records.
+The AI assistant will not have direct database access. All information retrieval will be performed through controlled backend operations.
 
-**Responsibilities:**
-- Provide input data for the PoC.
-- Represent normal and simulated abnormal traffic.
-- Support testing and evaluation of the anomaly detection component.
+### 3.7. Notification Service
+
+**Proposed integrations:** Slack API or Microsoft Teams.
+
+The notification service delivers alerts when potentially suspicious activity is detected.
+
+Main responsibilities:
+
+- Receive alert information from the backend.
+- Format notification messages.
+- Send notifications through the configured external channel.
+- Include a link to the relevant incident in the dashboard.
+
 
 ## 4. Component Communication
 
-The components communicate through the following workflow:
+The main communication flow is:
 
-1. The operator uploads a CSV file through the frontend.
-2. The frontend sends the file to the Backend API.
-3. The backend forwards the data to the Data Processing Component.
-4. The processed and aggregated metrics are passed to the ML Detection Component.
-5. The detection results are returned to the backend.
-6. The backend stores analysis results and detected incidents in the database.
-7. The Notification Service sends an alert through Slack or Microsoft Teams when a potential threat is detected.
-8. The frontend retrieves and displays traffic metrics and incidents.
-9. When an operator asks a question, the backend retrieves relevant information and provides it to the AI Agent.
-10. The AI Agent returns a data-grounded summary or recommendation to the frontend.
+1. The user uploads a CSV file through the frontend.
+2. The frontend sends the file to the backend API.
+3. The backend forwards the data to the processing module.
+4. The processing module validates and aggregates the records.
+5. The processed features are passed to the machine learning module.
+6. The machine learning module returns anomaly detection results.
+7. The backend stores the relevant results in the database.
+8. The frontend retrieves and displays traffic metrics and alerts.
+9. When an alert is generated, the backend sends the relevant information to the notification service.
+10. When the user requests an investigation, the AI assistant retrieves relevant information through controlled backend operations.
+11. The AI service generates an explanation or recommendation based on the retrieved information.
+12. The backend returns the response to the frontend.
 
-## 5. Proposed Technology Stack
+## 5. PoC Architecture
 
-| Component | Proposed Technology |
-|---|---|
-| Programming Language | Python |
-| Backend Framework | FastAPI |
-| Data Processing | Pandas |
-| Machine Learning | scikit-learn |
-| Initial ML Algorithm | Isolation Forest |
-| AI Integration | Groq API or OpenAI API |
-| Frontend | React, TypeScript |
-| Data Visualization | Recharts |
-| Database | SQLite |
-| External Notifications | Slack API or Microsoft Teams |
-| Version Control | Git, GitHub |
-| API Testing | Postman |
+The initial PoC will use a simplified version of the proposed architecture.
 
-## 6. Security and Design Considerations
+Expected components:
 
-- The AI Agent accesses system information only through controlled backend functions.
-- The MVP does not perform automatic IP blocking or network configuration changes.
-- Input data should be validated before processing.
-- API endpoints should validate incoming requests.
-- Relevant incidents and operator actions should be traceable.
-- System components should remain modular to support future extensions.
+- CSV file input.
+- Python-based data processing.
+- Basic machine learning anomaly detection.
+- Simple results visualization.
+- Basic alert generation.
+- Optional initial AI integration.
 
-## 7. Future Architecture Extensions
+The PoC may use a simplified interface or a Python-based demonstration environment if this allows faster validation of the technical approach.
 
-The architecture may later be extended to support:
+The selected implementation should provide a foundation that can be extended into the MVP.
+
+## 6. MVP Architecture
+
+The MVP will integrate the main components into a functional application.
+
+Expected components:
+
+- React and TypeScript frontend.
+- FastAPI backend.
+- Data processing module.
+- Machine learning detection module.
+- Persistent database.
+- AI assistant integrated through the backend.
+- External notification integration with Slack or Microsoft Teams.
+- Dashboard and incident management functionality.
+
+## 7. Architecture Principles
+
+The CyberScout architecture will follow these principles:
+
+- **Modularity:** Each major component should have a clearly defined responsibility.
+- **Separation of concerns:** User interface, business logic, data processing, and machine learning should remain logically separated.
+- **Controlled data access:** The AI assistant should retrieve information through backend-controlled operations.
+- **Extensibility:** The architecture should allow additional features and integrations.
+- **Traceability:** Important system operations and incident changes should be recorded.
+- **Maintainability:** Components should be structured to support independent development and testing.
+
+## 8. Future Architectural Extensions
+
+After the MVP, the architecture may be extended to support:
 
 - Live network traffic collection.
-- PostgreSQL database.
 - Multiple monitored servers.
-- Advanced anomaly detection models.
-- User authentication and role-based access control.
+- Advanced machine learning models.
+- Event correlation and root cause analysis.
 - Automated incident response.
-- Additional notification channels.
-- Advanced event correlation and root cause analysis.
-
-## 8. Architecture Status
-
-**Status:** Proposed architecture for the initial Proof of Concept.
-
-The technology choices and component boundaries will be reviewed and confirmed before implementation.
+- User authentication and role-based access control.
+- Additional notification and external service integrations.
