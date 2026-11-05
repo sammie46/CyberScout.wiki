@@ -1,68 +1,99 @@
 # Project Overview
 
-## 1. Project Description
+## 1. Introduction
 
-CyberScout is an intelligent network traffic monitoring system designed to detect potential Distributed Denial of Service (DDoS) attacks and other network anomalies.
+CyberScout is an intelligent network traffic monitoring and anomaly detection system designed to identify potentially malicious or abnormal network activity, including traffic patterns associated with Distributed Denial-of-Service (DDoS) attacks.
 
-The system uses Machine Learning (ML) techniques to analyze network traffic patterns, identify unusual behavior, and generate alerts when potential threats are detected.
+The system combines machine learning techniques, traffic analysis, data visualization, incident management, and an AI-powered assistant to support the detection and investigation of potential network threats.
 
-CyberScout also includes an AI Agent that assists users in investigating incidents, analyzing historical traffic data, and receiving recommendations for further actions.
+The main goal is to provide users with a centralized platform where they can monitor network activity, identify suspicious behavior, receive alerts, and investigate detected incidents.
 
 ## 2. Problem Statement
 
-Network-based attacks, such as DDoS attacks, can cause service disruption, performance degradation, and reduced availability of online services.
+Modern networks generate large volumes of traffic, making it difficult to manually identify unusual activity and potential security threats.
 
-Traditional monitoring approaches may require manual analysis of large volumes of traffic data, making it difficult to identify unusual patterns and investigate incidents efficiently.
+DDoS attacks and other abnormal traffic patterns can affect network availability, performance, and reliability. Identifying these events requires continuous monitoring, analysis of multiple traffic indicators, and the ability to distinguish legitimate traffic variations from potentially malicious behavior.
 
-CyberScout aims to simplify this process by combining automated anomaly detection, traffic analysis, alerting, and AI-assisted investigation.
+CyberScout aims to address these challenges by combining automated anomaly detection with visualization and AI-assisted incident investigation.
 
-## 3. Project Objectives
+## 3. Project Goals
 
-The main objectives of CyberScout are:
+The main goals of CyberScout are:
 
-- Detect unusual network traffic patterns.
-- Identify potential DDoS attacks and other anomalies.
-- Monitor important traffic metrics and network health indicators.
-- Generate alerts and notify operators about potential threats.
-- Provide an overview of active and historical incidents.
-- Assist incident investigation through an AI Agent.
-- Present understandable explanations and recommendations based on available data.
+- Analyze network traffic and identify abnormal patterns.
+- Detect potential DDoS attacks and other traffic anomalies.
+- Use machine learning to support anomaly detection.
+- Monitor important traffic and network performance indicators.
+- Visualize traffic statistics, anomalies, and alerts through a dashboard.
+- Provide an AI-powered assistant to support incident investigation.
+- Generate notifications when potentially suspicious activity is detected.
+- Store incident information and maintain historical records.
+- Provide explanations and recommendations to help users understand detected events.
 
 ## 4. Main System Components
 
-### 4.1 Machine Learning Detection
+CyberScout consists of the following main components:
 
-Analyzes traffic metrics and identifies deviations from expected behavior using anomaly detection techniques.
+### 4.1. Network Traffic Data Processing
 
-### 4.2 AI Agent
+Responsible for receiving, validating, and processing network traffic data. The initial prototype will use CSV files containing traffic or log records.
 
-Provides a natural-language interface for investigating incidents, retrieving relevant system information, and generating recommendations based on available data.
+### 4.2. Machine Learning Detection Module
 
-### 4.3 Alerts and Notifications
+Analyzes processed traffic data and identifies unusual patterns using machine learning techniques. The initial focus is on detecting traffic spikes and other potential anomalies.
 
-Notifies operators about detected anomalies and potential security incidents through external communication channels such as Slack or Microsoft Teams.
+### 4.3. Dashboard and Visualization
 
-### 4.4 Dashboard and Incident Management
+Provides a visual interface for monitoring traffic metrics, viewing detected anomalies, reviewing alerts, and accessing incident information.
 
-Provides visualizations of traffic activity, active alerts, incident details, and historical information.
+### 4.4. AI-powered Assistant
 
-### 4.5 Data Processing and Storage
+Helps users investigate detected incidents, retrieve relevant system information, understand suspicious activity, and receive recommendations based on available data.
 
-Validates, processes, aggregates, and stores traffic data and analysis results.
+### 4.5. Alert and Notification Module
 
-## 5. Target Users
+Generates notifications when potential threats or unusual traffic activity are detected. The MVP will include integration with at least one external notification channel, such as Slack or Microsoft Teams.
 
-The primary target users are:
+### 4.6. Incident Management
 
-- Network administrators
-- Security analysts
-- IT operations teams
-- System administrators
+Stores and organizes detected incidents, allowing users to review their details, investigate them, update their status, and access historical information.
 
-## 6. Project Scope
+## 5. Project Scope and Development Approach
 
-The initial development stage focuses on a Proof of Concept (PoC) using simulated traffic data.
+The project will be developed incrementally, starting with a Proof of Concept and progressing towards a functional Minimum Viable Product.
 
-The PoC will demonstrate the main processing workflow, basic anomaly detection, incident visualization, AI-assisted investigation, and notifications.
+### Phase 1 – Proof of Concept (PoC)
 
-Production network integration and automatic traffic-blocking actions are outside the initial PoC scope.
+The initial prototype will validate the core technical approach and demonstrate the main system workflow.
+
+The PoC will focus on:
+
+- Loading traffic data from CSV files.
+- Validating and processing the data.
+- Calculating basic traffic metrics.
+- Detecting basic anomalies using machine learning.
+- Displaying detection results.
+- Demonstrating the initial system workflow.
+
+### Phase 2 – Minimum Viable Product (MVP)
+
+The MVP is the main development goal for the end of the mentorship program.
+
+It will integrate the core CyberScout components into a functional application, including:
+
+- Traffic monitoring and anomaly detection.
+- Dashboard and traffic visualization.
+- Alert generation and external notifications.
+- Incident management and historical records.
+- AI-powered incident investigation.
+- Integration between the main system components.
+
+### Phase 3 – Future Development
+
+After the mentorship program, CyberScout may be extended independently with additional features, integrations, and more advanced capabilities.
+
+## 6. Expected Outcome
+
+The expected outcome of the mentorship project is a functional CyberScout MVP that demonstrates how network traffic can be analyzed, potential anomalies can be detected, users can be notified, and incidents can be investigated through a centralized application.
+
+The initial PoC will serve as the technical foundation for the MVP and further development of the system.
