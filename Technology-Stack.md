@@ -1,148 +1,146 @@
 # Technology Stack
 
-## 1. Overview
+## 1. Introduction
 
-This page describes the proposed technologies, frameworks, and tools for developing the CyberScout Proof of Concept (PoC).
+This document describes the proposed technologies, programming languages, libraries, frameworks, and development tools for CyberScout.
 
-The technology stack is selected to support data processing, machine learning, backend development, AI integration, frontend visualization, and external notifications.
+The technology stack is selected to support the development of the initial Proof of Concept (PoC) and allow the project to evolve into a functional Minimum Viable Product (MVP).
+
+The proposed technologies may be adjusted.
 
 ## 2. Programming Languages
 
-### Python
-
-Python will be used for:
-- Backend development.
-- Traffic data processing.
-- Machine Learning implementation.
-- AI Agent integration.
-- Notification logic.
-
-### TypeScript
-
-TypeScript will be used for:
-- Frontend development.
-- Dashboard components.
-- Communication with the backend API.
+| Technology | Purpose |
+|---|---|
+| Python | Backend development, data processing, and machine learning |
+| TypeScript | Frontend application development |
+| SQL | Database queries and data management |
 
 ## 3. Backend Technologies
 
-### FastAPI
+| Technology | Purpose |
+|---|---|
+| FastAPI | Backend API framework |
+| Python | Application logic and integration between modules |
+| Pandas | Data loading, validation, preprocessing, and aggregation |
+| Pydantic | Data validation and API request/response schemas |
 
-FastAPI is the proposed Python framework for building the backend API.
+FastAPI will provide the API layer through which the frontend communicates with the backend services.
 
-It will handle:
-- HTTP API endpoints.
-- Frontend communication.
-- Data processing coordination.
-- Access to stored incidents and analysis results.
-- Communication with the AI Agent and notification components.
+## 4. Machine Learning and Data Analysis
 
-## 4. Data Processing
+| Technology | Purpose |
+|---|---|
+| scikit-learn | Machine learning algorithms and model evaluation |
+| Isolation Forest | Initial unsupervised anomaly detection approach |
+| Pandas | Traffic data analysis and feature preparation |
+| NumPy | Numerical operations and data manipulation |
 
-### Pandas
+The initial anomaly detection approach will focus on identifying unusual traffic patterns based on aggregated traffic metrics.
 
-Pandas will be used for:
-- Loading CSV datasets.
-- Data validation and preprocessing.
-- Handling missing or invalid values.
-- Time-window aggregation.
-- Calculating traffic metrics.
+Isolation Forest will be evaluated as a candidate algorithm for the initial implementation.
 
-## 5. Machine Learning
+## 5. Frontend Technologies
 
-### scikit-learn
+| Technology | Purpose |
+|---|---|
+| React | Building the user interface |
+| TypeScript | Type-safe frontend development |
+| Recharts | Traffic metrics and anomaly visualization |
+| HTML and CSS | Application structure and styling |
 
-scikit-learn will provide the initial Machine Learning implementation.
+The frontend will provide the monitoring dashboard, alert views, incident details, and AI assistant interface.
 
-### Isolation Forest
+## 6. Database
 
-Isolation Forest is the proposed initial anomaly detection algorithm.
+| Technology | Purpose |
+|---|---|
+| SQLite | Lightweight database for the initial prototype |
+| PostgreSQL | Possible database for the expanded MVP or later development |
 
-It will be used to identify unusual patterns in aggregated traffic metrics.
+The database will store traffic metrics, anomaly detection results, alerts, incidents, and historical information.
 
-The model will be evaluated using normal and simulated abnormal traffic data.
+The final database choice will depend on the application architecture and implementation requirements.
 
-## 6. AI Integration
+## 7. AI Integration
 
-### Groq API or OpenAI API
+| Technology | Purpose |
+|---|---|
+| Groq API or OpenAI API | Access to a Large Language Model (LLM) |
+| Python | Integration of the AI service through the backend |
 
-An LLM API will be used to provide natural-language capabilities for the AI Agent.
+The AI assistant will use an LLM to interpret user questions and generate explanations and recommendations based on information retrieved from CyberScout.
 
-The AI Agent will:
-- Interpret operator questions.
-- Request relevant information through backend functions.
-- Summarize incidents.
-- Provide recommendations based on available data.
+The LLM is separate from the machine learning anomaly detection model. Anomaly detection will be implemented using a dedicated machine learning approach, such as Isolation Forest.
 
-The LLM is separate from the Machine Learning anomaly detection model.
+The AI assistant will access application information through controlled backend operations rather than direct database access.
 
-## 7. Frontend Technologies
+## 8. Notifications and External Integrations
 
-### React
+| Technology | Purpose |
+|---|---|
+| Slack API | Sending external security alerts |
+| Microsoft Teams integration | Sending external security alerts |
 
-React will be used to build the CyberScout dashboard and user interface.
+## 9. Data Sources and Testing
 
-### TypeScript
+| Resource | Purpose |
+|---|---|
+| CSV datasets | Input data for traffic analysis |
+| Simulated traffic data | Testing normal and abnormal traffic scenarios |
+| Labeled datasets | Evaluation of anomaly detection performance, when available |
 
-TypeScript will provide type safety and improve frontend maintainability.
-
-### Recharts
-
-Recharts will be used to visualize traffic metrics, trends, and anomaly-related information.
-
-## 8. Database
-
-### SQLite
-
-SQLite is proposed for the initial PoC because it is lightweight and requires minimal configuration.
-
-It will store:
-- Traffic analysis results.
-- Detected anomalies.
-- Incidents and their statuses.
-- False Positive feedback.
-- Notification and processing records.
-
-PostgreSQL may be considered for future development.
-
-## 9. External Notifications
-
-### Slack API or Microsoft Teams
-
-At least one external notification integration will be implemented in the MVP.
-
-The integration will allow CyberScout to notify operators about potential threats and incidents.
+The initial prototype will use static CSV files rather than live production network traffic.
 
 ## 10. Development and Testing Tools
 
 | Tool | Purpose |
-| --- | --- |
+|---|---|
 | Git | Version control |
-| GitHub | Source code hosting and project documentation |
-| Postman | API testing |
-| Visual Studio Code | Code editor |
-| Python virtual environment | Dependency isolation |
+| GitHub | Source code repository and project documentation |
+| Visual Studio Code | Development environment |
+| Postman | Backend API testing |
+| Jupyter Notebook | Data exploration and initial machine learning experiments |
 
-## 11. Technology Summary
+## 11. Proposed Technology Stack by Development Phase
 
-| Area | Proposed Technology |
-| --- | --- |
-| Backend Language | Python |
-| Frontend Language | TypeScript |
-| Backend Framework | FastAPI |
-| Data Processing | Pandas |
-| Machine Learning | scikit-learn |
-| Anomaly Detection | Isolation Forest |
-| AI Integration | Groq API or OpenAI API |
-| Frontend | React |
-| Visualization | Recharts |
-| Database | SQLite |
-| Notifications | Slack API or Microsoft Teams |
-| Version Control | Git and GitHub |
-| API Testing | Postman |
+### 11.1. Proof of Concept (PoC)
 
-## 12. Technology Stack Status
+The initial prototype may use:
 
-**Status:** Proposed for the initial Proof of Concept.
+- Python
+- Pandas
+- NumPy
+- scikit-learn
+- Isolation Forest
+- CSV datasets
+- A simple visualization or demonstration interface
+- Jupyter Notebook or Visual Studio Code
 
-Final technology selection will be confirmed before implementation.
+The PoC may use a simplified Python-based interface if this allows faster validation of the main technical concepts.
+
+### 11.2. Minimum Viable Product (MVP)
+
+The functional application is expected to use:
+
+- React and TypeScript for the frontend.
+- Python and FastAPI for the backend.
+- Pandas and NumPy for data processing.
+- scikit-learn for machine learning.
+- SQLite or PostgreSQL for data storage.
+- An LLM API for the AI assistant.
+- Slack or Microsoft Teams for external notifications.
+- Git and GitHub for version control and project management.
+
+## 12. Technology Selection Considerations
+
+The final technology stack will be confirmed based on:
+
+- Project requirements.
+- Implementation complexity.
+- Development time.
+- Compatibility between components.
+- Ease of testing and maintenance.
+- Future extensibility.
+
+The selected stack should allow the PoC to serve as a foundation for the MVP without requiring unnecessary reimplementation.
